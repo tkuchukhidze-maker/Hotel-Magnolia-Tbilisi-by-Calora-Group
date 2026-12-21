@@ -90,7 +90,7 @@ return [
     'faq' => [
         ['Where is Hotel Magnolia Tbilisi by Calora Group?', 'At 5 Kirile Ukleba St in the Old Town of Tbilisi, Georgia, on a quiet street below Mount Mtatsminda. Freedom Square is 950 m away and Freedom Square metro station 750 m.'],
         ['How much does a room cost?', 'It depends on the room, the number of guests and your dates. Taxes are always included, and the Rooms page shows the exact price per night and the total before you book. While our book-direct offer runs, every room is discounted.'],
-        ['What types of rooms are there?', 'Five: Single Room (15 m²), Double Room (18 m², king bed), Double or Twin (26 m², two single beds), Triple Room (26 m², three beds, balcony) and Deluxe Room (30 m², king bed, balcony). All have air conditioning, a private bathroom, a flat-screen TV and free Wi-Fi.'],
+        ['What types of rooms are there?', 'Seven: Single Room (15 m²), Single Room with a Balcony (15 m²), Double Room (18 m², king bed), Double Room with a Balcony (18 m², king bed), Double or Twin (26 m², two single beds), Triple Room (26 m², three beds, balcony) and Deluxe Room (30 m², king bed, balcony). All have air conditioning, a private bathroom, a flat-screen TV and free Wi-Fi.'],
         ['Do you serve breakfast?', 'Yes, a buffet breakfast every morning. You can add it when you book, from GEL 11 per room per night.'],
         ['Is there parking?', 'Yes. Parking at the hotel is free for every guest, which is rare in Tbilisi\'s Old Town.'],
         ['Do I need to pay in advance?', 'No. There is no prepayment: you pay at the hotel, and cancellation is free within the cancellation period.'],
@@ -144,6 +144,16 @@ return [
             'stock' => 7,
             'p2' => [129, 142], 'w2' => 172, 'p1' => [106, 117], 'w1' => 142,
         ],
+        'double-balcony' => [
+            'exely' => 5082390,
+            'name' => 'Double Room with a Balcony', 'img' => '',
+            'alt' => '',
+            'cap' => 2, 'size' => '18 m²', 'bed' => 'King bed', 'extra' => 'Balcony',
+            'blurb' => 'Our Double Room with a balcony of its own. Coffee outside, Old Tbilisi below.',
+            // Booked online through Exely, which holds live availability.
+            'stock' => 0,
+            'p2' => [129, 142], 'w2' => 172, 'p1' => [106, 117], 'w1' => 142,
+        ],
         'deluxe' => [
             'exely' => 5082396,
             'name' => 'Deluxe Room', 'img' => 'assets/img/room-deluxe.webp',
@@ -178,6 +188,16 @@ return [
             'cap' => 1, 'size' => '15 m²', 'bed' => 'Single bed', 'extra' => 'Quiet',
             'blurb' => 'A small, calm room of your own, close to everything.',
             'stock' => 4,
+            'p2' => [106, 117], 'w2' => 142, 'p1' => [106, 117], 'w1' => 142,
+        ],
+        'single-balcony' => [
+            'exely' => 5082385,
+            'name' => 'Single Room with a Balcony', 'img' => '',
+            'alt' => '',
+            'cap' => 1, 'size' => '15 m²', 'bed' => 'Single bed', 'extra' => 'Balcony',
+            'blurb' => 'A calm room of your own, with a balcony for fresh air and city views.',
+            // Booked online through Exely, which holds live availability.
+            'stock' => 0,
             'p2' => [106, 117], 'w2' => 142, 'p1' => [106, 117], 'w1' => 142,
         ],
     ],

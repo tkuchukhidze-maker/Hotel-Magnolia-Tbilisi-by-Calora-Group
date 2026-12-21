@@ -37,7 +37,11 @@ class SiteTest extends TestCase
         // "Book now" buttons open the right Exely room type.
         $this->get(route('rooms'))
             ->assertSee('/booking?room-type=5082396', false)
-            ->assertSee('/booking?room-type=5082386', false);
+            ->assertSee('/booking?room-type=5082386', false)
+            ->assertSee('Double Room with a Balcony', false)
+            ->assertSee('/booking?room-type=5082390', false)
+            ->assertSee('Single Room with a Balcony', false)
+            ->assertSee('/booking?room-type=5082385', false);
     }
 
     public function test_seo_files_are_served(): void
