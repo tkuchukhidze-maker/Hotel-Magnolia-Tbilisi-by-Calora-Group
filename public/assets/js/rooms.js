@@ -222,7 +222,12 @@
     var was = price === r.p1 ? r.w1 : r.w2;
     var stock = r.stock || 0;
     var control;
-    if (stock === 0) {
+    var exelyUrl = r.exely && M.exelyBookingUrl ? M.exelyBookingUrl + '?room-type=' + encodeURIComponent(r.exely) : '';
+    if (stock === 0 && exelyUrl) {
+      // Rooms booked only through Exely (live availability there).
+      control = '<a class="btn btn--primary" href="' + esc(exelyUrl) + '">Book now</a>';
+      exelyUrl = '';
+    } else if (stock === 0) {
       control = '<p class="small" style="font-weight:700">Contact us about this room. <a href="' + esc(M.whatsapp) + '">Ask us</a></p>';
     } else if (q === 0) {
       control = '<button type="button" class="btn btn--primary" data-action="qty+" data-id="' + r.id + '">Add this room</button>';
@@ -246,7 +251,7 @@
           '<div class="room__price">' +
             '<div><span class="small">' + (state.pricePreview ? 'Average per night for selected dates' : 'Indicative per room / night') + '</span><div class="big"><strong>' + gel(nightlyDisplay) + '</strong></div><span class="small">' + (state.pricePreview ? 'Exact stay total shown in booking summary' : 'Choose dates for final rate · taxes included') + '</span></div>' +
             '<div class="room__ctrl">' + control +
-              (r.exely && M.exelyBookingUrl ? '<a class="link-arrow" href="' + esc(M.exelyBookingUrl + '?room-type=' + encodeURIComponent(r.exely)) + '">Book online now <span aria-hidden="true">→</span></a>' : '') +
+              (exelyUrl ? '<a class="link-arrow" href="' + esc(exelyUrl) + '">Book online now <span aria-hidden="true">→</span></a>' : '') +
             '</div>' +
           '</div>' +
         '</div>' +

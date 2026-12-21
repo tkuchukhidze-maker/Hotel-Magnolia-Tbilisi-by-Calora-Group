@@ -4,7 +4,7 @@
 @php($on = $promo['active'])
 @php($nights = 3)
 @php($from = collect($rooms)->min(fn ($r) => $r['p1'][0]))
-@php($order = ['double', 'deluxe', 'twin', 'triple', 'single'])
+@php($order = ['double', 'double-balcony', 'deluxe', 'twin', 'triple', 'single', 'single-balcony'])
 
 @section('title', $on
     ? $promo['discount'].'% Off Every Room, Book by '.$promo['ends_label'].' | Hotel Magnolia Tbilisi by Calora Group'
@@ -54,7 +54,7 @@
 <div class="section-head">
 <div class="stack" style="gap:16px">
 <p class="eyebrow">{{ $on ? 'What '.$promo['discount'].'% looks like' : 'Rooms & prices' }}</p>
-<h2 class="h2">{{ $on ? 'Same rooms.' : 'Five rooms,' }} <em>{{ $on ? 'A quarter less.' : 'one old house.' }}</em></h2>
+<h2 class="h2">{{ $on ? 'Same rooms.' : 'Seven rooms,' }} <em>{{ $on ? 'A quarter less.' : 'one old house.' }}</em></h2>
 </div>
 <p class="lead" style="max-width:420px;font-size:16px">Per room per night for two guests, taxes included.@if ($on) Savings shown for a {{ $nights }}-night stay.@endif</p>
 </div>
