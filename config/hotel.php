@@ -122,8 +122,21 @@ return [
     // Set to false once Zapier sends the booking emails, so guests don't get two.
     'send_booking_emails' => (bool) env('HOTEL_SEND_BOOKING_EMAILS', true),
 
+    // Exely Booking Engine (integration files from Exely, context dated 2026-11-11).
+    // The head script loads on every public page; the booking engine lives at /booking,
+    // the path set in Exely. Each room's 'exely' value below is its Exely room-type ID.
+    'exely' => [
+        'context' => env('HOTEL_EXELY_CONTEXT', 'BE-INT-magnoliatbilisi-com_2026-11-11'),
+        'language' => 'en',
+        // Google Search Console verification tag that Exely sent with the head script.
+        'site_verification' => 'SZY_JwJ1N543vDPIMkfzI5bjEOVLv0PkHVwxpqAWqoE',
+        // "Best price of the day" special offer in Exely.
+        'special_offer' => 10179310,
+    ],
+
     'rooms' => [
         'double' => [
+            'exely' => 5082391,
             'name' => 'Double Room', 'img' => 'assets/img/room-double.webp',
             'alt' => 'Double Room with a skylight over a writing desk, a sofa and a king bed',
             'cap' => 2, 'size' => '18 m²', 'bed' => 'King bed', 'extra' => 'Skylight',
@@ -132,6 +145,7 @@ return [
             'p2' => [129, 142], 'w2' => 172, 'p1' => [106, 117], 'w1' => 142,
         ],
         'deluxe' => [
+            'exely' => 5082396,
             'name' => 'Deluxe Room', 'img' => 'assets/img/room-deluxe.webp',
             'alt' => 'Deluxe Room with two skylights, a king bed and a red armchair',
             'cap' => 2, 'size' => '30 m²', 'bed' => 'King bed', 'extra' => 'Balcony',
@@ -140,6 +154,7 @@ return [
             'p2' => [152, 166], 'w2' => 202, 'p1' => [129, 142], 'w1' => 172,
         ],
         'twin' => [
+            'exely' => 5082394,
             'name' => 'Double or Twin', 'img' => 'assets/img/room-twin.webp',
             'alt' => 'Double or Twin Room with dusty blue walls, two beds and a framed painting',
             'cap' => 2, 'size' => '26 m²', 'bed' => '2 single beds', 'extra' => 'Original art',
@@ -148,6 +163,7 @@ return [
             'p2' => [137, 150], 'w2' => 182, 'p1' => [114, 125], 'w1' => 152,
         ],
         'triple' => [
+            'exely' => 5082395,
             'name' => 'Triple Room', 'img' => '',
             'alt' => '',
             'cap' => 3, 'size' => '26 m²', 'bed' => '3 single beds', 'extra' => 'Balcony',
@@ -156,6 +172,7 @@ return [
             'p2' => [190, 208], 'w2' => 253, 'p1' => [167, 183], 'w1' => 222,
         ],
         'single' => [
+            'exely' => 5082386,
             'name' => 'Single Room', 'img' => '',
             'alt' => '',
             'cap' => 1, 'size' => '15 m²', 'bed' => 'Single bed', 'extra' => 'Quiet',

@@ -73,7 +73,7 @@
 <p class="small" style="margin:0">{{ $r['cap'] === 1 ? '1 guest' : 'Up to '.$r['cap'].' guests' }} · {{ $r['size'] }} · {{ $r['bed'] }}</p>
 <p class="save-card__price">@if ($was > $now)<s>GEL {{ $was }}</s>@endif<strong>GEL {{ $now }}</strong><span>/ night</span></p>
 @if ($on && $was > $now)<p class="save-card__save">You save GEL {{ ($was - $now) * $nights }} on {{ $nights }} nights</p>@endif
-<a class="btn btn--outline btn--block" href="{{ route('rooms', ['room' => $id]) }}">Book this room</a>
+<a class="btn btn--outline btn--block" href="{{ route('booking', ['room-type' => $r['exely']]) }}">Book this room</a>
 </div>
 </article>
 @endforeach

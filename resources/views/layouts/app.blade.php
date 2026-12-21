@@ -24,6 +24,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="csrf-token" content="{{ csrf_token() }}">
+@include('partials.exely-head')
 <title>@yield('title', config('hotel.name'))</title>
 <meta name="description" content="@yield('description', 'A small hotel with a lot of character in Old Tbilisi.')">
 <meta name="robots" content="{{ \App\Support\PublicSite::shouldIndex() ? 'index, follow, max-image-preview:large' : 'noindex, nofollow' }}">
@@ -86,7 +87,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         @else
         <span class="mobile-book__price">per night from<strong>GEL {{ $from }}</strong></span>
         @endif
-        <a class="btn btn--primary" href="{{ route('rooms') }}">Book Now</a>
+        <a class="btn btn--primary" href="{{ route('booking') }}">Book Now</a>
     </div>
 @endif
 @endunless

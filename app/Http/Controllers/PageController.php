@@ -23,6 +23,12 @@ class PageController extends Controller
         return view('pages.offer', ['rooms' => RoomCatalog::all()]);
     }
 
+    /** Exely Booking Engine: live availability, rates and instant booking. */
+    public function booking(): View
+    {
+        return view('pages.booking');
+    }
+
     public function ourHotel(): View
     {
         return view('pages.our-hotel');

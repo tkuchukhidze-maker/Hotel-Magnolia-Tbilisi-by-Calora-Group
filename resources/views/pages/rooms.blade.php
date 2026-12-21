@@ -55,7 +55,7 @@
 </div>
 <div class="room__price">
 <div><span class="small">per room per night</span><div class="big">@if (($r['cap'] === 1 ? $r['w1'] : $r['w2']) > ($r['cap'] === 1 ? $r['p1'][0] : $r['p2'][0]))<s>GEL {{ $r['cap'] === 1 ? $r['w1'] : $r['w2'] }}</s>@endif<strong>GEL {{ $r['cap'] === 1 ? $r['p1'][0] : $r['p2'][0] }}</strong></div><span class="small">GEL {{ $r['cap'] === 1 ? $r['p1'][1] : $r['p2'][1] }} with breakfast · taxes included</span></div>
-<a class="btn btn--primary" href="tel:{{ $c['phone_tel'] }}">Call to book</a>
+<a class="btn btn--primary" href="{{ route('booking', ['room-type' => $r['exely']]) }}">Book now</a>
 </div>
 </div>
 </div>
@@ -93,6 +93,7 @@ window.MAGNOLIA = {!! json_encode([
     'childMaxAge' => config('hotel.child_max_age'),
     'maxNights' => config('hotel.max_nights'),
     'bookingUrl' => route('bookings.store'),
+    'exelyBookingUrl' => route('booking'),
     'pricePreviewUrl' => route('booking-prices.preview'),
     'ratePlans' => \App\Support\RoomPricing::plans(),
     'extras' => \App\Support\Services::extrasForBooking(),

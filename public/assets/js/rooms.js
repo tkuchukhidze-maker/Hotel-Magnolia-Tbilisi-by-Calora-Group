@@ -245,7 +245,9 @@
           '</div>' +
           '<div class="room__price">' +
             '<div><span class="small">' + (state.pricePreview ? 'Average per night for selected dates' : 'Indicative per room / night') + '</span><div class="big"><strong>' + gel(nightlyDisplay) + '</strong></div><span class="small">' + (state.pricePreview ? 'Exact stay total shown in booking summary' : 'Choose dates for final rate · taxes included') + '</span></div>' +
-            '<div class="room__ctrl">' + control + '</div>' +
+            '<div class="room__ctrl">' + control +
+              (r.exely && M.exelyBookingUrl ? '<a class="link-arrow" href="' + esc(M.exelyBookingUrl + '?room-type=' + encodeURIComponent(r.exely)) + '">Book online now <span aria-hidden="true">→</span></a>' : '') +
+            '</div>' +
           '</div>' +
         '</div>' +
       '</div>' +

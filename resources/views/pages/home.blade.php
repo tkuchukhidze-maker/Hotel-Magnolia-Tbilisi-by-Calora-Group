@@ -7,6 +7,24 @@
 @section('description', 'Small boutique hotel at 5 Kirile Ukleba St, Old Tbilisi, 950 m from Freedom Square. Rooms from GEL '.$from.', free parking, rooftop terrace and a 127-year-old magnolia. Book direct, pay at the hotel.')
 
 @push('head')
+{{-- Exely search form styles (search_form.2.0) --}}
+<style>
+#block-search,
+#block-search * {
+  box-sizing: border-box;
+}
+
+#block-search {
+  max-width: 1312px;
+  margin: 0 auto;
+  background: #fffdf9;
+  border-radius: 18px;
+}
+
+.be-container {
+  padding: 0 30px;
+}
+</style>
 {!! \App\Support\StructuredData::render(\App\Support\StructuredData::hotel()) !!}
 {!! \App\Support\StructuredData::render([
     '@context' => 'https://schema.org',
@@ -37,6 +55,11 @@
 
 <!-- BOOKING BAR -->
 <section class="booking container" aria-label="Check availability">
+<!-- start Exely search form -->
+<div id="block-search">
+<div id="be-search-form" class="be-container">
+<a href="https://exely.com/" rel="nofollow" target="_blank">Hotel management software</a>
+<noscript>
 <form class="booking__form" action="{{ route('rooms') }}" method="get" data-home-booking>
 <label class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="field__body"><span class="field__label">Check-in</span><input type="date" name="checkin"></span></label>
 <label class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg><span class="field__body"><span class="field__label">Check-out</span><input type="date" name="checkout"></span></label>
@@ -45,6 +68,10 @@
 <label class="field"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 18V8M3 14h18v4M21 14v-2a3 3 0 0 0-3-3h-7v5"/></svg><span class="field__body"><span class="field__label">Room type</span><select name="room"><option value="">Any room</option>@foreach (config('hotel.rooms') as $id => $r)<option value="{{ $id }}">{{ $r['name'] }}</option>@endforeach</select></span></label>
 <button class="btn btn--dark" type="submit">Check Availability <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg></button>
 </form>
+</noscript>
+</div>
+</div>
+<!-- end Exely search form -->
 @if ($promo['active'])
 <p class="booking__note">{{ $promo['label'] }}: <strong>{{ $promo['discount'] }}% off every room</strong> when you book by {{ $promo['ends_label'] }} · <a href="{{ route('offer') }}">see the offer</a></p>
 @else
