@@ -19,6 +19,8 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', [PageController::class, 'home'])->name('home');
 Route::get('/rooms', [PageController::class, 'rooms'])->name('rooms');
 Route::get('/offer', [PageController::class, 'offer'])->name('offer');
+// Exely Booking Engine page. The path /booking is the one configured in Exely.
+Route::get('/booking', [PageController::class, 'booking'])->name('booking');
 Route::get('/our-hotel', [PageController::class, 'ourHotel'])->name('our-hotel');
 Route::get('/explore', [PageController::class, 'explore'])->name('explore');
 Route::get('/contact', [PageController::class, 'contact'])->name('contact');

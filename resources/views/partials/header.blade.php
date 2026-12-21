@@ -28,7 +28,7 @@
 @endforeach
 <span class="nav__lang">EN</span>
 <p class="nav__story"><span>Since 1899</span>A 127-year-old magnolia grows in our courtyard. Come and sit under it.</p>
-<a class="btn btn--primary nav__cta" href="{{ request()->routeIs('rooms') ? '#search' : route('rooms') }}">Book Your Stay</a>
+<a class="btn btn--primary nav__cta" href="{{ route('booking') }}">Book Your Stay</a>
 </nav>
 </div>
 </header>

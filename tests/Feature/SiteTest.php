@@ -19,6 +19,27 @@ class SiteTest extends TestCase
         }
     }
 
+    public function test_exely_booking_engine_is_installed(): void
+    {
+        // Head script and Search Console tag on every public page.
+        foreach (['home', 'rooms', 'offer', 'contact'] as $route) {
+            $this->get(route($route))->assertOk()
+                ->assertSee('"BE-INT-magnoliatbilisi-com_2026-11-11"', false)
+                ->assertSee('name="google-site-verification" content="SZY_JwJ1N543vDPIMkfzI5bjEOVLv0PkHVwxpqAWqoE"', false);
+        }
+
+        // Search form on the home page, booking engine on /booking.
+        $this->get(route('home'))->assertSee('id="be-search-form"', false);
+        $this->get('/booking')->assertOk()
+            ->assertSee('id="be-booking-form"', false)
+            ->assertSee('Book your', false);
+
+        // "Book now" buttons open the right Exely room type.
+        $this->get(route('rooms'))
+            ->assertSee('/booking?room-type=5082396', false)
+            ->assertSee('/booking?room-type=5082386', false);
+    }
+
     public function test_seo_files_are_served(): void
     {
         $this->get('/sitemap.xml')->assertOk()
