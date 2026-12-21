@@ -62,7 +62,7 @@
     if (n0 > 0) state.nights = clamp(n0, 1, MAX_NIGHTS);
   }
   var preRoom = params.get('room');
-  if (preRoom && BY_ID[preRoom]) {
+  if (preRoom && BY_ID[preRoom] && BY_ID[preRoom].stock > 0) {
     // Enough of the chosen type to sleep everyone, if we have them.
     var r0 = BY_ID[preRoom];
     state.qty[preRoom] = clamp(Math.ceil((state.adults + state.kids) / r0.cap), 1, r0.stock || 1);
